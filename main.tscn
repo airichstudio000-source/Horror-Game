@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://main_scene"]
+
+[ext_resource type="PackedScene" uid="uid://player_tscn" path="res://player/player.tscn" id="1"]
+[ext_resource type="Script" uid="uid://ghost_controller" path="res://ghost/ghost_controller.gd" id="2"]
+[ext_resource type="Environment" uid="uid://default_env" path="res://default_env.tres" id="3"]
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("3")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5, -0.6, 0.624695, 0, 0.8, 0.6, -0.866025, -0.3, 0.4, 0, 8, 0)
+light_color = Color(0.65, 0.7, 1, 1)
+light_energy = 0.45
+shadow_enabled = true
+
+[node name="HotelFloor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Lobby" type="Node3D" parent="HotelFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
+
+[node name="Corridor" type="Node3D" parent="HotelFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Room11" type="Node3D" parent="HotelFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -8)
+
+[node name="Room12" type="Node3D" parent="HotelFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="Room13" type="Node3D" parent="HotelFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 8)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.6, 0)
+
+[node name="GhostController" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Ambience" type="AudioStreamPlayer" parent="."]
+autoplay = true
+volume_db = -12.0
+
+[node name="Radio" type="AudioStreamPlayer" parent="."]
+volume_db = -18.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
