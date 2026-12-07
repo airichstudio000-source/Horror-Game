@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://hotel_floor"]
+
+[node name="HotelFloor" type="Node3D"]
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+size = Vector3(48, 0.2, 32)
+material_override = null
+comment = "Placeholder floor - replace with proper mesh later"
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="LobbyWalls" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.5, 0)
+size = Vector3(12, 5, 0.4)
+comment = "Placeholder walls - replace with proper models"
+
+[node name="Corridor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Room11" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -10)
+
+[node name="Room12" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 2)
+
+[node name="Room13" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 14)
+comment = "Room 13 has distinct red wallpaper and colder lighting in final version"
+
+[node name="DoorLobbyToCorridor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 0)
+
+[node name="NoteOnDesk" type="Node3D" parent="LobbyWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 1.2, -3)
+script = ExtResource("res://objects/note.gd")
+note_title = "Final Guest Entry - Dec 7 2026"
+note_text = "The hotel is empty. I checked into Room 13 last night. Something watches me from the dark. If you find this, do not trust the quiet."
+
+[node name="Radio" type="Node3D" parent="Room13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+script = ExtResource("res://objects/interactable.gd")
+prompt_text = "Listen to Radio"
+is_door = false
