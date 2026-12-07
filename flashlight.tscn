@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://flashlight_tscn"]
+
+[node name="Flashlight" type="SpotLight3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.15, 0)
+light_color = Color(0.9, 0.95, 1, 1)
+light_energy = 5.0
+shadow_enabled = true
+spot_range = 13.0
+spot_angle = 38.0
